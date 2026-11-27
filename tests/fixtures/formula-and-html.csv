@@ -1,0 +1,4 @@
+name,amount,note
+"=SUM(A1:A2)",100,"<script>alert('x')</script>"
+@user,200,=cmd|' /C calc'!A0
+-safe,300,"<img src=x onerror=alert(1)>"
