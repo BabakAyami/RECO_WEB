@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مغایرت‌سنج مالی | بررسی و نمایش گزارش‌های مالی</title>
-<meta name="description" content="فایل صورتحساب یا خروجی کارپوشه و سامانهٔ مؤدیان را به‌صورت محلی بررسی کنید و داشبورد مالی را ببینید. هیچ داده‌ای به سرور ارسال نمی‌شود.">
+<meta name="description" content="نسخهٔ نمایشی با سه ورودی مستقل CSV و اعتبارسنجی محلی ساختار فایل؛ مغایرت‌گیری روی فایل‌های انتخابی انجام نمی‌شود.">
 <meta name="theme-color" content="#f4f5f8">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -32,12 +32,12 @@
       </span>
     </a>
 
-    <span class="local-badge" title="تمام بررسی‌ها در مرورگر شما انجام می‌شود">
+    <span class="local-badge" title="فایل انتخابی به سرور ارسال نمی‌شود">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
         <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
       </svg>
-      پردازش کاملاً محلی
+      بدون ارسال فایل
     </span>
 
     <nav class="header-nav" aria-label="ناوبری اصلی">
@@ -59,13 +59,13 @@
           </span>
           <h1 id="homeTitle">صورتحساب‌ها را بررسی کنید،<br><span class="accent-text">تصویر مالی</span> را ببینید.</h1>
           <p class="lead">
-            فایل صورتحساب یا خروجی کارپوشه و سامانهٔ مؤدیان را انتخاب کنید.
-            بررسی فایل به‌طور کامل در مرورگر شما انجام می‌شود و هیچ داده‌ای به سرور ارسال نمی‌گردد.
+            فایل CSV هر منبع را جداگانه انتخاب کنید.
+            ساختار فایل‌های فعال به‌صورت خودکار و محلی بررسی می‌شود؛ مغایرت‌گیری روی فایل‌های انتخابی انجام نمی‌شود.
           </p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#upload">
-              شروع بررسی فایل
+              انتخاب فایل‌ها
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
             </a>
             <a class="btn btn-ghost" href="#guide">راهنمای قالب CSV</a>
@@ -78,22 +78,22 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>
-              اعتبارسنجی واقعی محتوا
+              انتخاب مستقل فایل‌ها
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>
-              نمایش در محیط ایزوله
+              نسخهٔ نمایشی
             </li>
           </ul>
 
           <div class="hero-stats" aria-label="آمار کوتاه">
             <div class="hero-stat">
-              <span class="stat-value">۲</span>
+              <span class="stat-value">۳</span>
               <span class="stat-label">نوع فایل ورودی</span>
             </div>
             <div class="hero-stat">
-              <span class="stat-value">۶۰</span>
-              <span class="stat-label">ثانیه تا نمایش</span>
+              <span class="stat-value">۳</span>
+              <span class="stat-label">گزینهٔ مغایرت‌گیری</span>
             </div>
             <div class="hero-stat">
               <span class="stat-value">۱۰۰٪</span>
@@ -149,356 +149,107 @@
         </div>
       </div>
 
-      <!-- Upload -->
+      <!-- Independent input sources; names and source state come from Phase 1. -->
       <section id="upload" class="upload-section" aria-labelledby="uploadTitle">
         <div class="section-head">
-          <span class="section-kicker">گام اول</span>
-          <h2 id="uploadTitle" class="section-title">فایل خود را انتخاب کنید</h2>
-          <p class="section-desc">برای هر نوع خروجی، مسیر مستقل خود را دنبال کنید. فایل‌ها فقط در همین مرورگر بررسی می‌شوند و جایی ارسال نمی‌شوند.</p>
+          <span class="section-kicker">فایل‌های ورودی</span>
+          <h2 id="uploadTitle" class="section-title">سه منبع، سه ورودی مستقل</h2>
+          <p class="section-desc">با انتخاب فایل CSV، بررسی ساختار آن بلافاصله آغاز می‌شود. نتیجه، خطاها و هشدارها زیر همان ورودی نمایش داده می‌شوند؛ هیچ فایلی به سرور ارسال نمی‌شود.</p>
         </div>
-
-        <div class="upload-grid">
-          <!-- Invoice card -->
-          <article class="upload-card" id="invoice-card" data-kind="invoice" aria-labelledby="invoiceTitle">
-            <div class="card-top">
-              <div class="card-icon icon-invoice" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
-                  <path d="M14 3v5h5"></path>
-                  <path d="M9 12h6"></path>
-                  <path d="M9 16h6"></path>
-                  <path d="M9 8h2"></path>
-                </svg>
-              </div>
-              <div class="card-heading">
-                <span class="card-kicker">گزینهٔ ۱</span>
-                <h3 id="invoiceTitle">آپلود صورتحساب</h3>
-                <p>فایل صورتحساب‌های صادرشده یا دریافتی خود را انتخاب کنید. ساختار ستون‌ها آزاد است.</p>
-              </div>
+        <div id="sourceInputs" class="source-grid"></div>
+        <template id="sourceTemplate">
+          <article class="upload-card source-card">
+            <div class="card-heading">
+              <span class="source-badge" data-coming-soon hidden>به‌زودی</span>
+              <h3></h3>
             </div>
-
-            <ul class="card-points">
-              <li><span class="point-check" aria-hidden="true">✓</span> پذیرش فایل متنی با پسوند CSV</li>
-              <li><span class="point-check" aria-hidden="true">✓</span> سازگار با UTF-8، UTF-16 و Windows-1256</li>
-              <li><span class="point-check" aria-hidden="true">✓</span> بررسی کامل ساختار، بدون ارسال محتوا</li>
-            </ul>
-
-            <div class="dropzone" id="invoice-drop">
-              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 16V4"></path>
-                <path d="m7 9 5-5 5 5"></path>
-                <path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path>
-              </svg>
-              <button type="button" class="btn btn-primary" id="invoice-pick">انتخاب فایل صورتحساب</button>
-              <span class="dropzone-hint">یا فایل را در این کادر رها کنید.</span>
-              <span class="dropzone-meta">فقط CSV · حداکثر ۲۵۰ مگابایت</span>
-              <input type="file" id="invoice-input" accept=".csv" hidden>
+            <a class="source-association" data-association hidden>ورودی گزینهٔ اول مغایرت‌گیری</a>
+            <div class="source-controls">
+              <button type="button" class="btn btn-primary" data-pick>انتخاب فایل CSV</button>
+              <input type="file" accept=".csv" hidden>
+              <button type="button" class="btn btn-ghost btn-sm" data-remove hidden>حذف فایل</button>
             </div>
-
-            <div class="file-state" id="invoice-state" hidden>
-              <svg class="file-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 3v5h5"></path>
-              </svg>
-              <div class="file-state-text">
-                <span class="file-state-name" id="invoice-name" dir="auto"></span>
-                <span class="file-state-size" id="invoice-size"></span>
-              </div>
-              <span class="status" id="invoice-status">در حال بررسی…</span>
+            <div class="source-file" aria-live="polite" aria-atomic="true">
+              <span class="source-file-label">فایل انتخاب‌شده</span>
+              <bdi data-filename>فایلی انتخاب نشده است.</bdi>
             </div>
-
-            <div class="check-progress" id="invoice-progress" role="progressbar" aria-label="پیشرفت بررسی فایل صورتحساب" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
-              <i id="invoice-progress-bar"></i>
-              <span class="sr-only" id="invoice-progress-text" aria-live="polite"></span>
-            </div>
-
-            <div class="card-error" id="invoice-error" role="alert" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
-              <span id="invoice-error-text"></span>
-            </div>
-
-            <div class="sub-upload-actions">
-              <button type="button" class="btn btn-primary" id="invoice-submit" disabled> پردازش و نمایش خروجی</button>
-              <span class="sub-upload-hint" id="invoice-submit-hint">پس از آپلود فایل فعال می‌شود.</span>
+            <p class="source-status" data-status role="status">
+              <span class="validation-spinner" data-loading hidden aria-hidden="true"></span>
+              <span class="validation-icon" data-status-icon hidden aria-hidden="true"></span>
+              <span data-status-message></span>
+            </p>
+            <div class="validation-details" aria-live="polite" aria-atomic="true">
+              <p class="validation-queue-note" data-queue-note hidden>در صف بررسی؛ اکنون فایل دیگری بررسی می‌شود.</p>
+              <ul class="validation-errors" data-errors hidden aria-label="خطاهای ساختار فایل"></ul>
+              <ul class="validation-warnings" data-warnings hidden aria-label="هشدارهای ساختار فایل"></ul>
             </div>
           </article>
-
-          <!-- Tax output card -->
-          <article class="upload-card" id="tax-card" data-kind="tax" aria-labelledby="taxTitle">
-            <div class="card-top">
-              <div class="card-icon icon-tax" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                  <path d="M9 7h7"></path>
-                  <path d="M9 11h7"></path>
-                  <path d="M9 15h4"></path>
-                </svg>
-              </div>
-              <div class="card-heading">
-                <span class="card-kicker">گزینهٔ ۲</span>
-                <h3 id="taxTitle">خروجی کارپوشه و سامانه مودیان</h3>
-                <p>هر دو خروجی را جداگانه بارگذاری کنید؛ خروجی ترکیبی فقط پس از آماده‌شدن هر دو فایل نمایش داده می‌شود.</p>
-              </div>
-            </div>
-
-            <ul class="card-points">
-              <li><span class="point-check" aria-hidden="true">✓</span> ردیف عنوان و حداقل یک ردیف داده</li>
-              <li><span class="point-check" aria-hidden="true">✓</span> تشخیص خودکار جداکننده و رمزگذاری</li>
-              <li><span class="point-check" aria-hidden="true">✓</span> بدون تغییر، ذخیره یا ارسال محتوا</li>
-            </ul>
-
-            <div class="sub-upload-grid">
-              <div class="sub-upload" id="card-box">
-                <h4 class="sub-upload-title">آپلود خروجی کارپوشه</h4>
-                <div class="dropzone" id="card-drop">
-                  <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 16V4"></path>
-                    <path d="m7 9 5-5 5 5"></path>
-                    <path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path>
-                  </svg>
-                  <button type="button" class="btn btn-teal" id="card-pick">انتخاب فایل خروجی کارپوشه</button>
-                  <span class="dropzone-hint">یا فایل را در این کادر رها کنید.</span>
-                  <span class="dropzone-meta">فقط CSV · حداکثر ۲۵۰ مگابایت</span>
-                  <input type="file" id="card-input" accept=".csv" hidden>
-                </div>
-
-                <div class="file-state" id="card-state" hidden>
-                  <svg class="file-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
-                    <path d="M14 3v5h5"></path>
-                  </svg>
-                  <div class="file-state-text">
-                    <span class="file-state-name" id="card-name" dir="auto"></span>
-                    <span class="file-state-size" id="card-size"></span>
-                  </div>
-                  <span class="status" id="card-status">در حال بررسی…</span>
-                </div>
-
-                <div class="check-progress" id="card-progress" role="progressbar" aria-label="پیشرفت بررسی فایل خروجی کارپوشه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
-                  <i id="card-progress-bar"></i>
-                  <span class="sr-only" id="card-progress-text" aria-live="polite"></span>
-                </div>
-
-                <div class="card-error" id="card-error" role="alert" hidden>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
-                  <span id="card-error-text"></span>
-                </div>
-              </div>
-
-              <div class="sub-upload" id="taxpayer-box">
-                <h4 class="sub-upload-title">آپلود سامانه مودیان</h4>
-                <div class="dropzone" id="taxpayer-drop">
-                  <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 16V4"></path>
-                    <path d="m7 9 5-5 5 5"></path>
-                    <path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path>
-                  </svg>
-                  <button type="button" class="btn btn-teal" id="taxpayer-pick">انتخاب فایل سامانه مودیان</button>
-                  <span class="dropzone-hint">یا فایل را در این کادر رها کنید.</span>
-                  <span class="dropzone-meta">فقط CSV · حداکثر ۲۵۰ مگابایت</span>
-                  <input type="file" id="taxpayer-input" accept=".csv" hidden>
-                </div>
-
-                <div class="file-state" id="taxpayer-state" hidden>
-                  <svg class="file-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
-                    <path d="M14 3v5h5"></path>
-                  </svg>
-                  <div class="file-state-text">
-                    <span class="file-state-name" id="taxpayer-name" dir="auto"></span>
-                    <span class="file-state-size" id="taxpayer-size"></span>
-                  </div>
-                  <span class="status" id="taxpayer-status">در حال بررسی…</span>
-                </div>
-
-                <div class="check-progress" id="taxpayer-progress" role="progressbar" aria-label="پیشرفت بررسی فایل سامانه مودیان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
-                  <i id="taxpayer-progress-bar"></i>
-                  <span class="sr-only" id="taxpayer-progress-text" aria-live="polite"></span>
-                </div>
-
-                <div class="card-error" id="taxpayer-error" role="alert" hidden>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
-                  <span id="taxpayer-error-text"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="sub-upload-actions">
-              <button type="button" class="btn btn-teal" id="tax-submit" disabled>پردازش و نمایش خروجی</button>
-              <span class="sub-upload-hint" id="tax-submit-hint">پس از آپلود هر دو فایل فعال می‌شود.</span>
-            </div>
-          </article>
-        </div>
-
-        <p class="upload-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
-          اگر فایل شما Excel، PDF یا JSON است، ابتدا آن را به CSV تبدیل کنید. محتوای فایل هرگز از مرورگر خارج نمی‌شود.
-        </p>
+        </template>
       </section>
 
-      <!-- Steps -->
-      <section class="steps-section" aria-labelledby="stepsTitle">
+      <section id="reconciliations" class="reconciliation-section" aria-labelledby="reconciliationTitle">
         <div class="section-head">
-          <span class="section-kicker">فرایند کار</span>
-          <h2 id="stepsTitle" class="section-title">سه گام ساده</h2>
-          <p class="section-desc">از انتخاب فایل تا نمایش داشبورد، همه‌چیز روشن و قابل پیگیری است.</p>
+          <span class="section-kicker">گزینه‌های مغایرت‌گیری</span>
+          <h2 id="reconciliationTitle" class="section-title">دو منبع برای هر مقایسه</h2>
+          <p class="section-desc">هر گزینه فقط به دو ورودی مشخص‌شده نیاز دارد. انتخاب فایل به معنی تأیید ساختار یا انجام مغایرت‌گیری نیست.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <span class="step-num">۱</span>
-            <h3>فایل را انتخاب کنید</h3>
-            <p>پسوند و محتوای فایل بررسی می‌شود. فایل‌های خالی، باینری یا با ساختار نامعتبر پذیرفته نمی‌شوند.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">۲</span>
-            <h3>بررسی خودکار</h3>
-            <p>رمزگذاری، جداکننده، تعداد ستون‌ها و یکنواختی ردیف‌ها در حافظهٔ مرورگر اعتبارسنجی می‌شود.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">۳</span>
-            <h3>نمایش داشبورد</h3>
-            <p>پس از شمارش معکوس ۶۰ ثانیه‌ای، داشبورد موجود باز می‌شود. این داشبورد از داده‌های نمونهٔ تعبیه‌شده استفاده می‌کند.</p>
-          </div>
+        <div class="reconciliation-grid">
+          <article id="provider-taxpayer" class="reconciliation-card reconciliation-primary" aria-labelledby="provider-taxpayer-title">
+            <span class="source-badge">گزینهٔ اول</span>
+            <h3 id="provider-taxpayer-title">مغایرت‌گیری خروجی سازمان معتمد مالیاتی و سامانه مؤدیان</h3>
+            <p class="required-label">فایل‌های مورد نیاز</p>
+            <ul class="required-sources" data-required-sources></ul>
+            <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
+          </article>
+          <article id="provider-accounting" class="reconciliation-card is-unavailable" aria-labelledby="provider-accounting-title">
+            <span class="source-badge">به‌زودی</span>
+            <h3 id="provider-accounting-title">مغایرت‌گیری خروجی سازمان معتمد مالیاتی و نرم‌افزار حسابداری</h3>
+            <p class="required-label">فایل‌های مورد نیاز</p>
+            <ul class="required-sources" data-required-sources></ul>
+            <p class="source-status" data-reconciliation-status role="status">به‌زودی — این گزینه هنوز پیاده‌سازی نشده است.</p>
+            <button type="button" class="btn btn-ghost" disabled>به‌زودی</button>
+          </article>
+          <article id="accounting-taxpayer" class="reconciliation-card is-unavailable" aria-labelledby="accounting-taxpayer-title">
+            <span class="source-badge">به‌زودی</span>
+            <h3 id="accounting-taxpayer-title">مغایرت‌گیری خروجی نرم‌افزار حسابداری و سامانه مؤدیان</h3>
+            <p class="required-label">فایل‌های مورد نیاز</p>
+            <ul class="required-sources" data-required-sources></ul>
+            <p class="source-status" data-reconciliation-status role="status">به‌زودی — این گزینه هنوز پیاده‌سازی نشده است.</p>
+            <button type="button" class="btn btn-ghost" disabled>به‌زودی</button>
+          </article>
         </div>
+        <p class="demo-notice" role="note">این نسخه نمایشی است. داشبورد نمونه از داده‌های از پیش تعبیه‌شده استفاده می‌کند؛ فایل‌های انتخابی شما فقط از نظر ساختار بررسی می‌شوند و نتایج داشبورد را محاسبه یا تغییر نمی‌دهند.</p>
       </section>
 
-      <!-- Guide -->
       <section id="guide" class="guide-section" aria-labelledby="guideTitle">
         <div class="section-head">
           <span class="section-kicker">راهنما</span>
-          <h2 id="guideTitle" class="section-title">قالب فایل CSV</h2>
-          <p class="section-desc">این سایت ساختار ستونی خاصی را تحمیل نمی‌کند؛ فقط یک فایل CSV سالم و یکنواخت را می‌پذیرد.</p>
+          <h2 id="guideTitle" class="section-title">انتخاب فایل CSV</h2>
+          <p class="section-desc">برای هر منبع، یک فایل جداگانه انتخاب کنید. با «تغییر فایل CSV» می‌توانید آن را جایگزین کنید یا با «حذف فایل» انتخاب همان منبع را پاک کنید.</p>
         </div>
-        <div class="guide-grid">
-          <article class="guide-card">
-            <div class="guide-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
-            </div>
-            <h3>ساختار مورد انتظار</h3>
-            <ul class="guide-list">
-              <li>ردیف اول باید عنوان ستون‌ها باشد.</li>
-              <li>حداقل دو ستون و یک ردیف داده لازم است.</li>
-              <li>تعداد ستون‌ها در همهٔ ردیف‌ها باید یکسان باشد.</li>
-              <li>جداکننده می‌تواند ویرگول، نقطه‌ویرگول، تب یا خط عمودی باشد.</li>
-            </ul>
-          </article>
-          <article class="guide-card">
-            <div class="guide-icon guide-icon-teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg>
-            </div>
-            <h3>محدودیت‌ها و رمزگذاری</h3>
-            <ul class="guide-list">
-              <li>رمزگذاری‌های UTF-8، UTF-16 و Windows-1256 پشتیبانی می‌شوند.</li>
-              <li>حداکثر حجم فایل ۲۵۰ مگابایت است.</li>
-              <li>فایل‌های Excel، PDF، JSON و آرشیوها پذیرفته نمی‌شوند.</li>
-              <li>نمونه‌های خروجی صورتحساب و کارپوشه با همین قالب پذیرفته می‌شوند.</li>
-            </ul>
-          </article>
+        <div class="guide-card">
+          <h3>وضعیت این مرحله</h3>
+          <p class="section-desc">فایل CSV باید با رمزگذاری UTF-8 یا UTF-16 LE، جداکنندهٔ ویرگول و عنوان ستون‌های مورد نیاز همان منبع باشد؛ ترتیب ستون‌ها مهم نیست. ستون‌های اضافی با هشدار پذیرفته می‌شوند. معتبر بودن ساختار به معنی تأیید مقادیر یا انجام مغایرت‌گیری نیست. فایل‌ها به‌ترتیب بررسی می‌شوند و ورودی حسابداری تا مشخص‌شدن قالب در دسترس نیست.</p>
         </div>
       </section>
     </div>
   </section>
-
-  <!-- ============================ LOADING ============================ -->
-  <section id="loadingView" class="view loading-view" hidden aria-labelledby="loadingTitle">
-    <div class="loading-card">
-      <div class="loading-ring" role="timer" aria-label="شمارش معکوس تا نمایش داشبورد">
-        <svg viewBox="0 0 160 160" aria-hidden="true">
-          <circle class="ring-track" cx="80" cy="80" r="70"></circle>
-          <circle class="ring-value" id="ringProgress" cx="80" cy="80" r="70"></circle>
-        </svg>
-        <div class="countdown-display">
-          <span class="countdown-value" id="countdownValue">۶۰</span>
-          <span class="countdown-unit">ثانیه</span>
-        </div>
-      </div>
-
-      <span class="eyebrow loading-eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        فایل معتبر است
-      </span>
-      <h1 id="loadingTitle">داشبورد در حال آماده‌سازی است</h1>
-      <p class="loading-desc">فایل شما با موفقیت بررسی شد. برای حفظ تمرکز، نمایش داشبورد ۶۰ ثانیه دیگر آغاز می‌شود.</p>
-
-      <div class="loading-file">
-        <div class="loading-file-main">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
-          <div>
-            <span class="loading-file-name" id="loadingFileName" dir="auto"></span>
-            <span class="loading-file-meta" id="loadingFileMeta"></span>
-          </div>
-        </div>
-        <span class="status ok">اعتبارسنجی شد</span>
-      </div>
-
-      <div class="stage-list" aria-label="مراحل آماده‌سازی">
-        <div class="stage done" id="stage1">
-          <span class="stage-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"></path></svg>
-          </span>
-          <span>اعتبارسنجی فایل</span>
-          <span class="stage-state">انجام شد</span>
-        </div>
-        <div class="stage active" id="stage2">
-          <span class="stage-dot" aria-hidden="true"><span class="spinner"></span></span>
-          <span>آماده‌سازی محیط نمایش</span>
-          <span class="stage-state" id="stage2State">در حال انجام</span>
-        </div>
-        <div class="stage" id="stage3">
-          <span class="stage-dot" aria-hidden="true"><span class="stage-empty"></span></span>
-          <span>باز کردن داشبورد</span>
-          <span class="stage-state" id="stage3State">در انتظار</span>
-        </div>
-      </div>
-
-      <div class="countdown-bar" aria-hidden="true"><i id="countdownBar"></i></div>
-
-      <div class="loading-actions">
-        <button type="button" class="btn btn-ghost" id="cancelLoading">انصراف و بازگشت</button>
-      </div>
-      <p class="loading-note">فایل شما در حافظه نگه داشته نمی‌شود؛ فقط اطلاعات خلاصه برای نمایش وضعیت استفاده می‌شود.</p>
-    </div>
-  </section>
-
-  <!-- ============================ DASHBOARD ============================ -->
-  <section id="dashboardView" class="view dashboard-view" hidden aria-labelledby="dashFileName">
+  <section id="dashboardView" class="view dashboard-view" aria-labelledby="dashboardTitle" hidden>
     <div class="dashboard-bar">
       <div class="dashboard-file">
-        <span class="dashboard-file-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg>
-        </span>
         <div class="dashboard-file-text">
-          <div class="dashboard-file-top">
-            <strong id="dashFileName" class="dashboard-file-name" dir="auto" tabindex="-1"></strong>
-            <span class="status ok">اعتبارسنجی شد</span>
-          </div>
-          <span class="dashboard-file-meta" id="dashFileMeta"></span>
+          <span id="dashboardLoadStatus" class="dashboard-file-top" role="status"></span>
+          <h2 id="dashboardTitle" class="dashboard-file-name"></h2>
         </div>
       </div>
       <div class="dashboard-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="backHome">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
-          بازگشت
-        </button>
-        <button type="button" class="btn btn-primary btn-sm" id="chooseAnother">انتخاب فایل دیگر</button>
+        <button id="dashboardBack" type="button" class="btn btn-ghost btn-sm">بازگشت به فایل‌ها</button>
       </div>
     </div>
-
-    <div class="dashboard-notice" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
-      <span>این داشبورد از داده‌های نمونهٔ تعبیه‌شده در فایل خود استفاده می‌کند و فایل انتخابی شما به آن ارسال نشده است. فایل شما فقط در مرورگر بررسی شد.</span>
-    </div>
-
-    <div class="dashboard-frame-wrap">
-      <iframe
-        id="dashboardFrame"
-        class="dashboard-frame"
-        src="about:blank"
-        title="داشبورد مغایرت‌سنج"
-        sandbox="allow-scripts"
-        referrerpolicy="no-referrer"
-        loading="lazy"></iframe>
+    <p id="dashboardDisclosure" class="dashboard-notice" role="note">داشبورد نمونه است و از داده‌های از پیش تعبیه‌شده استفاده می‌کند. فایل‌های انتخابی شما فقط از نظر ساختار بررسی شده‌اند؛ مغایرت‌گیری روی آن‌ها انجام نمی‌شود و نتایج این داشبورد را تغییر نمی‌دهند.</p>
+    <div class="dashboard-frame-wrap" aria-busy="false">
+      <iframe id="dashboardFrame" class="dashboard-frame" title="داشبورد نمونه" aria-describedby="dashboardDisclosure" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"></iframe>
     </div>
   </section>
 </main>
@@ -519,7 +270,7 @@
         <strong>مغایرت‌سنج مالی</strong>
       </div>
     </div>
-    <p class="footer-note">تمام بررسی‌ها به‌صورت محلی انجام می‌شود. محتوای فایل‌های شما ذخیره یا ارسال نمی‌شود.</p>
+    <p class="footer-note">بررسی ساختار در مرورگر انجام می‌شود؛ فایل‌ها ذخیره یا به سرور ارسال نمی‌شوند.</p>
   </div>
 </footer>
 
@@ -527,6 +278,7 @@
   <div class="noscript">برای استفاده از این سایت، جاوااسکریپت را در مرورگر خود فعال کنید.</div>
 </noscript>
 
-<script src="assets/app.js" defer></script>
+<script src="assets/schema-validator.js"></script>
+<script type="module" src="assets/app.js"></script>
 </body>
 </html>

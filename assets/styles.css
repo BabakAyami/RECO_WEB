@@ -23,6 +23,7 @@
 }
 
 :root {
+  color-scheme: light;
   --bg: #f4f5f8;
   --bg-soft: #f8f9fc;
   --surface: #ffffff;
@@ -1751,6 +1752,7 @@ body.view-loading .site-footer {
 }
 
 .dashboard-frame {
+  color-scheme: light;
   display: block;
   width: 100%;
   height: 100%;
@@ -1759,6 +1761,209 @@ body.view-loading .site-footer {
 }
 
 /* ============================== Footer ============================== */
+
+/* Phase 2: independent sources and reconciliation placeholders. */
+.source-grid,
+.reconciliation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.source-card,
+.reconciliation-card {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.source-card .card-heading h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.source-badge {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.is-unavailable .source-badge {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.source-card.is-unavailable::before {
+  background: var(--line);
+}
+
+.source-association {
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+
+.source-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.source-file {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+}
+
+.source-file-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.source-file bdi {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.source-status {
+  min-height: 4em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.source-status[data-kind="success"],
+.reconciliation-card.is-ready [data-reconciliation-status] {
+  color: var(--good);
+}
+
+.source-status[data-kind="error"] {
+  color: var(--crit);
+}
+
+.validation-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 6px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: spin 0.8s linear infinite;
+}
+
+.validation-icon {
+  margin-inline-end: 6px;
+  font-weight: 800;
+}
+
+.validation-details {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.validation-queue-note {
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.validation-errors,
+.validation-warnings {
+  margin: 0;
+  padding: 10px 24px 10px 12px;
+  border-radius: var(--radius-sm);
+  list-style: disc;
+}
+
+.validation-errors {
+  background: var(--crit-soft);
+  color: var(--crit);
+}
+
+.validation-warnings {
+  margin-top: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.reconciliation-section {
+  padding: 34px 0;
+}
+
+.reconciliation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.reconciliation-primary {
+  border-color: #9bbde4;
+  background: linear-gradient(180deg, var(--accent-softer), var(--surface));
+}
+
+.reconciliation-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.required-label {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.required-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: none;
+  font-size: 12px;
+}
+
+.reconciliation-card > button {
+  margin-top: auto;
+}
+
+.demo-notice {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border: 1px solid #efd8a9;
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .source-grid,
+  .reconciliation-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .source-status {
+    min-height: 0;
+  }
+}
 
 .site-footer {
   margin-top: 46px;

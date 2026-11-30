@@ -1,329 +1,148 @@
-/* ==========================================================================
-   Local CSV validator (Web Worker)
-   --------------------------------------------------------------------------
-   The selected file never leaves the browser. This worker only reads the file,
-   validates its encoding and CSV structure, and returns aggregate counts.
-   It never returns cell contents, never renders anything and never stores data.
+/* Local structural validation only. No reconciliation or value conversion.
+   Decode bounded byte chunks and retain only an incomplete CSV record between
+   chunks. The queue uses one worker at a time and terminates it after each job. */
+"use strict";
+let parserReady = true;
+try { importScripts("../vendor/papaparse.min.js"); }
+catch (_) { parserReady = false; }
+try { importScripts("./schema-validator.js"); }
+catch (_) { parserReady = false; }
 
-   The whole file is decoded once (so multi-byte characters can never be split
-   at chunk boundaries), then Papa Parse receives the decoded string in chunks.
-   ========================================================================== */
+const CHUNK_BYTES = 1024 * 1024;
+const MAX_RECORD_CHARS = 8 * 1024 * 1024;
+const CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 
-/* Papa Parse is vendored locally (MIT). No network request is made. */
-try {
-  importScripts("../vendor/papaparse.min.js");
-} catch (err) {
-  self.postMessage({ type: "result", ok: false, code: "worker" });
-}
-
-const CHUNK_CHARS = 4 * 1024 * 1024; // chunk the decoded string, never raw bytes
-const SAMPLE_SIZE = 64 * 1024;
-const CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
-const REPLACEMENT = "\uFFFD";
-
-/**
- * Inspect the beginning of the file and decide how to decode it.
- * Returns { label, name } or { code } on failure.
- */
-function detectEncoding(bytes) {
-  if (!bytes || bytes.length === 0) {
-    return { code: "empty" };
-  }
-
-  // Byte order marks.
-  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
-    return { label: "utf-8", name: "utf-8" };
-  }
+function encodingOf(bytes) {
   if (bytes[0] === 0xff && bytes[1] === 0xfe) {
-    if (bytes[2] === 0x00 && bytes[3] === 0x00) return { code: "encoding" };
-    return { label: "utf-16le", name: "utf-16le" };
+    if (bytes[2] === 0 && bytes[3] === 0) return null; // UTF-32 LE
+    return "utf-16le";
   }
-  if (bytes[0] === 0xfe && bytes[1] === 0xff) {
-    return { label: "utf-16be", name: "utf-16be" };
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return null;
+  if (bytes[0] === 0 && bytes[1] === 0) return null; // UTF-32 BE
+  // Support BOM-less UTF-16 LE with ASCII characters in the header.
+  const length = Math.min(bytes.length, 8192);
+  let even = 0, odd = 0;
+  for (let i = 0; i < length; i++) {
+    if (bytes[i] === 0) { if (i % 2) odd++; else even++; }
   }
-
-  // BOM-less UTF-16 heuristic: ASCII text has many zero high bytes.
-  const probeLength = Math.min(bytes.length, 8192);
-  let zeroEven = 0;
-  let zeroOdd = 0;
-  for (let i = 0; i < probeLength; i += 1) {
-    if (bytes[i] === 0) {
-      if (i % 2 === 0) zeroEven += 1;
-      else zeroOdd += 1;
-    }
-  }
-  if (probeLength >= 16) {
-    if (zeroOdd > probeLength * 0.18 && zeroEven < probeLength * 0.02) {
-      return { label: "utf-16le", name: "utf-16le" };
-    }
-    if (zeroEven > probeLength * 0.18 && zeroOdd < probeLength * 0.02) {
-      return { label: "utf-16be", name: "utf-16be" };
-    }
-  }
-
-  // NUL bytes in a single-byte text file mean binary content.
-  for (let i = 0; i < bytes.length; i += 1) {
-    if (bytes[i] === 0) return { code: "binary" };
-  }
-
-  // Reject data that is dominated by C0/C1 control bytes.
-  let controls = 0;
-  for (let i = 0; i < probeLength; i += 1) {
-    const b = bytes[i];
-    if (b < 0x09 || (b > 0x0d && b < 0x20) || b === 0x7f) controls += 1;
-  }
-  if (controls > Math.max(2, probeLength * 0.004)) {
-    return { code: "binary" };
-  }
-
-  // Try strict UTF-8. When only a sample is inspected, its last character may
-  // be cut in half, so retry after trimming up to three trailing bytes.
-  function isValidUtf8(bytes) {
-    const mayBeTruncated = bytes.length === SAMPLE_SIZE;
-    const maxTrim = mayBeTruncated ? 3 : 0;
-    for (let trim = 0; trim <= maxTrim && trim < bytes.length; trim += 1) {
-      try {
-        new TextDecoder("utf-8", { fatal: true }).decode(
-          bytes.subarray(0, bytes.length - trim)
-        );
-        return true;
-      } catch (_) {
-        /* try a shorter sample */
-      }
-    }
-    return false;
-  }
-
-  if (isValidUtf8(bytes)) {
-    return { label: "utf-8", name: "utf-8" };
-  }
-
-  // Persian CSV exports are often Windows-1256. Decode and sanity-check it.
-  try {
-    const decoded = new TextDecoder("windows-1256").decode(bytes);
-    let bad = 0;
-    for (let i = 0; i < decoded.length; i += 1) {
-      const ch = decoded.charCodeAt(i);
-      if (ch === 0xfffd || ch < 0x09 || (ch > 0x0d && ch < 0x20) || ch === 0x7f) {
-        bad += 1;
-      }
-    }
-    if (bad <= Math.max(2, decoded.length * 0.004)) {
-      return { label: "windows-1256", name: "windows-1256" };
-    }
-  } catch (_) {
-    /* unsupported decoder */
-  }
-
-  return { code: "encoding" };
+  if (length >= 16 && odd > length * 0.18 && even < length * 0.02) return "utf-16le";
+  // Persian-only BOM-less headers have few zero bytes; their high bytes are 06.
+  if (bytes.length >= 4 && [0, 6].includes(bytes[1]) && [0, 6].includes(bytes[3])) return "utf-16le";
+  return "utf-8"; // Strict decoding rejects unsupported single-byte encodings.
 }
 
-function postResult(payload) {
-  self.postMessage(Object.assign({ type: "result", ok: false }, payload));
-}
-
-async function validateFile(file) {
-  if (!file || typeof file.size !== "number" || file.size <= 0) {
-    postResult({ code: "empty" });
-    return;
+async function validateFile(file, expectedHeaders, sourceId, schemaValidationConfig, additionalColumns) {
+  const failure = message => ({ valid: false, errors: [message], warnings: [] });
+  if (!file || !/\.csv$/i.test(file.name || "")) {
+    return failure("فرمت فایل پشتیبانی نمی‌شود. یک فایل با پسوند CSV انتخاب کنید.");
+  }
+  if (!file.size) return failure("فایل خالی است؛ عنوان ستون‌ها و حداقل یک ردیف داده لازم است.");
+  if (!parserReady) return failure("بارگذاری بررسی‌کنندهٔ CSV انجام نشد. لطفاً دوباره تلاش کنید.");
+  if (!Array.isArray(expectedHeaders) || !expectedHeaders.length) {
+    return failure("ساختار مورد انتظار این ورودی تعریف نشده است.");
   }
 
-  let buffer;
+  sourceId = sourceId || (expectedHeaders?.length === 33 ? "provider" :
+    expectedHeaders?.length === 3 ? "taxpayer" : "accounting");
+  schemaValidationConfig = schemaValidationConfig || {
+    enabled: true, accounting: true, moadian: true, provider: true
+  };
+  let encoding, decoder, pending = "", newline = "", header = null;
+  let schema = { status: "skipped", enabled: false, valid: null, errors: [], warnings: [] };
+  let rows = 0, mismatches = 0;
+  const badRows = [], errors = [], warnings = [];
+  const addError = message => { if (!errors.includes(message)) errors.push(message); };
+  let stage = "read";
   try {
-    buffer = await file.arrayBuffer();
-  } catch (_) {
-    postResult({ code: "read" });
-    return;
-  }
-
-  if (!buffer || buffer.byteLength === 0) {
-    postResult({ code: "empty" });
-    return;
-  }
-
-  const head = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, SAMPLE_SIZE));
-  const encoding = detectEncoding(head);
-  if (!encoding.label) {
-    postResult({ code: encoding.code || "encoding" });
-    return;
-  }
-
-  if (typeof Papa === "undefined" || typeof Papa.parse !== "function") {
-    postResult({ code: "worker" });
-    return;
-  }
-
-  // Decode once. strictMode rejects invalid byte sequences for UTF-8/UTF-16.
-  let text;
-  try {
-    text = new TextDecoder(encoding.label, {
-      fatal: encoding.label !== "windows-1256"
-    }).decode(buffer);
-  } catch (_) {
-    postResult({ code: "encoding" });
-    return;
-  }
-  buffer = null;
-
-  if (!text || text.trim() === "") {
-    postResult({ code: "empty" });
-    return;
-  }
-
-  let header = null;
-  let delimiter = "";
-  let dataRows = 0;
-  let mismatchedRows = 0;
-  let quoteErrors = 0;
-  let delimiterError = false;
-  let fatalCode = "";
-  let finished = false;
-  let chunkCount = 0;
-  const totalChunks = Math.max(1, Math.ceil(text.length / CHUNK_CHARS));
-
-  function finish() {
-    if (finished) return;
-    finished = true;
-
-    if (fatalCode) {
-      postResult({ code: fatalCode });
-      return;
-    }
-    if (delimiterError || !delimiter || !header || header.length < 2) {
-      postResult({ code: "delimiter" });
-      return;
-    }
-    if (quoteErrors > 0) {
-      postResult({ code: "quotes" });
-      return;
-    }
-    if (dataRows === 0) {
-      postResult({ code: "no-data" });
-      return;
-    }
-    if (mismatchedRows > 0) {
-      postResult({ code: "mismatch", rows: mismatchedRows });
-      return;
-    }
-
-    self.postMessage({
-      type: "result",
-      ok: true,
-      rows: dataRows,
-      cols: header.length,
-      encoding: encoding.name,
-      delimiter
-    });
-  }
-
-  try {
-    Papa.parse(text, {
-      delimiter: "",
-      newline: "",
-      quoteChar: '"',
-      escapeChar: '"',
-      header: false,
-      skipEmptyLines: "greedy",
-      chunkSize: CHUNK_CHARS,
-
-      chunk(results, parser) {
-        if (finished) {
+    for (let offset = 0; offset < file.size; offset += CHUNK_BYTES) {
+      stage = "read";
+      const end = Math.min(file.size, offset + CHUNK_BYTES);
+      const bytes = new Uint8Array(await file.slice(offset, end).arrayBuffer());
+      if (!decoder) {
+        encoding = encodingOf(bytes);
+        if (!encoding) return failure("رمزگذاری فایل پشتیبانی نمی‌شود؛ از UTF-8 یا UTF-16 LE استفاده کنید.");
+        decoder = new TextDecoder(encoding, { fatal: true });
+      }
+      stage = "decode";
+      const decoded = decoder.decode(bytes, { stream: end < file.size });
+      if (CONTROL_CHARACTERS.test(decoded)) {
+        return failure("محتوای فایل متنی CSV نیست یا دارای نویسه‌های کنترلی نامعتبر است.");
+      }
+      pending += decoded;
+      const final = end === file.size;
+      // A CR at a byte boundary may be the beginning of CRLF.
+      if (!newline && (/[\r\n]/.test(pending.replace(/\r$/, "")) || final)) {
+        newline = Papa.parse(pending, { delimiter: ",", preview: 1 }).meta.linebreak;
+      }
+      if (!newline) {
+        if (pending.length > MAX_RECORD_CHARS) return failure("طول یک ردیف CSV بیش از حد قابل پردازش است (۸ میلیون نویسه).");
+        continue;
+      }
+      stage = "parse";
+      let cursor = 0;
+      const parser = new Papa.Parser({ delimiter: ",", newline, fastMode: false, step(result) {
+        if (result.errors.length) {
+          addError("ساختار CSV نامعتبر است؛ نشانه‌های نقل‌قول ناقص یا نادرست هستند.");
           parser.abort();
           return;
         }
-
-        chunkCount += 1;
-        self.postMessage({
-          type: "progress",
-          pct: Math.min(99, Math.round((chunkCount / totalChunks) * 100))
-        });
-
-        if (results.meta && results.meta.delimiter && !delimiter) {
-          delimiter = results.meta.delimiter;
+        const raw = pending.slice(cursor, result.meta.cursor);
+        cursor = result.meta.cursor;
+        // Skip physical blank lines only. A quoted empty field is still a record.
+        if (!raw.trim()) return;
+        if (raw.length > MAX_RECORD_CHARS) {
+          addError("طول یک ردیف CSV بیش از حد قابل پردازش است (۸ میلیون نویسه).");
+          parser.abort();
+          return;
         }
-
-        const errors = results.errors || [];
-        for (let i = 0; i < errors.length; i += 1) {
-          const type = errors[i] && errors[i].type;
-          const code = errors[i] && errors[i].code;
-          if (type === "Quotes") quoteErrors += 1;
-          if (type === "Delimiter" || code === "UndetectableDelimiter") {
-            delimiterError = true;
-          }
-        }
-
-        let rows = results.data || [];
+        const row = result.data[0];
         if (!header) {
-          if (rows.length === 0) return;
-
-          header = rows[0].slice();
-          if (header.length > 0 && typeof header[0] === "string") {
-            header[0] = header[0].replace(/^\uFEFF/, "");
-          }
-          const hasLabel = header.some(
-            (cell) => String(cell == null ? "" : cell).trim() !== ""
-          );
-          if (header.length < 2 || !hasLabel) {
-            fatalCode = "header";
-            finished = true;
-            parser.abort();
-            postResult({ code: "header" });
-            return;
-          }
-          rows = rows.slice(1);
-        }
-
-        // Inspect a bounded sample for binary control characters. The full
-        // structure is still validated for every row below.
-        const inspect = Math.min(rows.length, 300);
-        for (let r = 0; r < inspect; r += 1) {
-          const row = rows[r];
-          for (let c = 0; c < row.length; c += 1) {
-            const cell = row[c];
-            if (
-              typeof cell === "string" &&
-              (CONTROL_RE.test(cell) || cell.indexOf(REPLACEMENT) !== -1)
-            ) {
-              fatalCode = "binary";
-              finished = true;
-              parser.abort();
-              postResult({ code: "binary" });
-              return;
-            }
+          header = row;
+          schema = self.RECO_SCHEMA_VALIDATOR.validateHeaders({
+            sourceId,
+            headers: header,
+            mandatoryHeaders: expectedHeaders,
+            additionalColumns,
+            config: { schema_validation: schemaValidationConfig }
+          });
+          schema.errors.forEach(addError);
+          schema.warnings.forEach(message => { if (!warnings.includes(message)) warnings.push(message); });
+          if (schema.errors.length) { parser.abort(); return; }
+        } else {
+          rows++;
+          if (row.length !== header.length) {
+            mismatches++;
+            if (badRows.length < 5) badRows.push(rows);
           }
         }
-
-        for (let r = 0; r < rows.length; r += 1) {
-          const row = rows[r];
-          dataRows += 1;
-          if (!Array.isArray(row) || row.length !== header.length) {
-            mismatchedRows += 1;
-          }
-        }
-      },
-
-      complete() {
-        finish();
-      },
-
-      error() {
-        if (finished) return;
-        finished = true;
-        postResult({ code: "read" });
-      }
-    });
-  } catch (_) {
-    if (!finished) {
-      finished = true;
-      postResult({ code: "read" });
+      }});
+      const result = parser.parse(pending, 0, !final);
+      if (errors.length) return { valid: false, errors, warnings };
+      pending = final ? "" : pending.slice(result.meta.cursor);
+      if (pending.length > MAX_RECORD_CHARS) return failure("طول یک ردیف CSV بیش از حد قابل پردازش است (۸ میلیون نویسه).");
     }
+  } catch (_) {
+    if (stage === "decode") return failure("رمزگذاری فایل نامعتبر یا پشتیبانی‌نشده است؛ از UTF-8 یا UTF-16 LE استفاده کنید.");
+    if (stage === "parse") return failure("ساختار CSV نامعتبر است و قابل پردازش نیست.");
+    return failure("خواندن فایل انجام نشد. فایل را دوباره انتخاب کنید.");
   }
+  if (!header) addError("فایل فاقد عنوان ستون‌ها است.");
+  else if (!rows) addError("فایل باید علاوه بر عنوان ستون‌ها حداقل یک ردیف داده داشته باشد.");
+  if (mismatches) addError("تعداد ستون‌ها در " + mismatches.toLocaleString("fa-IR") +
+    " ردیف با عنوان ستون‌ها یکسان نیست؛ شمارهٔ ردیف داده: " + badRows.join("، ") + ".");
+  return { valid: errors.length === 0, errors, warnings, rows,
+    cols: header ? header.length : 0, encoding, schema };
 }
 
-self.onmessage = function onMessage(event) {
-  const data = event.data || {};
-  if (data.type !== "validate" || !data.file) return;
-  validateFile(data.file).catch(function onFailure() {
-    postResult({ code: "read" });
-  });
+self.onmessage = async function (event) {
+  const message = event.data || {};
+  if (message.type !== "validate") return;
+  try {
+    const result = await validateFile(message.file, message.expectedHeaders, message.sourceId,
+      message.schemaValidationConfig, message.additionalColumns);
+    self.postMessage({ type: "result", revision: message.revision, ...result });
+  } catch (_) {
+    self.postMessage({ type: "result", revision: message.revision, valid: false,
+      errors: ["بررسی ساختار فایل انجام نشد. لطفاً دوباره تلاش کنید."], warnings: [] });
+  }
 };
