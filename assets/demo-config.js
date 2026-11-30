@@ -101,14 +101,14 @@ export const RECONCILIATIONS = Object.freeze([
     id: "provider-accounting",
     displayName: "سازمان معتمد مالیاتی ↔ نرم‌افزار حسابداری",
     requiredSources: Object.freeze(["provider", "accounting"]),
-    implemented: false,
-    dashboardPath: null
+    implemented: true,
+    dashboardPath: "reference_files/provider_accounting_dashboard.html"
   }),
   Object.freeze({
     id: "accounting-taxpayer",
     displayName: "نرم‌افزار حسابداری ↔ سامانه مؤدیان",
     requiredSources: Object.freeze(["accounting", "taxpayer"]),
-    implemented: false,
-    dashboardPath: null
+    implemented: true,
+    dashboardPath: "reference_files/accounting_taxpayer_dashboard.html"
   })
 ]);

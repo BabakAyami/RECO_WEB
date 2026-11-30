@@ -163,7 +163,7 @@
               <span class="source-badge" data-coming-soon hidden>به‌زودی</span>
               <h3></h3>
             </div>
-            <a class="source-association" data-association hidden>ورودی گزینهٔ اول مغایرت‌گیری</a>
+            <a class="source-association" data-association hidden>ورودی گزینه‌های مغایرت‌گیری</a>
             <div class="source-controls">
               <button type="button" class="btn btn-primary" data-pick>انتخاب فایل CSV</button>
               <input type="file" accept=".csv" hidden>
@@ -202,21 +202,21 @@
             <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
             <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
           </article>
-          <article id="provider-accounting" class="reconciliation-card is-unavailable" aria-labelledby="provider-accounting-title">
-            <span class="source-badge">به‌زودی</span>
+          <article id="provider-accounting" class="reconciliation-card" aria-labelledby="provider-accounting-title">
+            <span class="source-badge">گزینهٔ دوم</span>
             <h3 id="provider-accounting-title">مغایرت‌گیری خروجی سازمان معتمد مالیاتی و نرم‌افزار حسابداری</h3>
             <p class="required-label">فایل‌های مورد نیاز</p>
             <ul class="required-sources" data-required-sources></ul>
-            <p class="source-status" data-reconciliation-status role="status">به‌زودی — این گزینه هنوز پیاده‌سازی نشده است.</p>
-            <button type="button" class="btn btn-ghost" disabled>به‌زودی</button>
+            <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
           </article>
-          <article id="accounting-taxpayer" class="reconciliation-card is-unavailable" aria-labelledby="accounting-taxpayer-title">
-            <span class="source-badge">به‌زودی</span>
+          <article id="accounting-taxpayer" class="reconciliation-card" aria-labelledby="accounting-taxpayer-title">
+            <span class="source-badge">گزینهٔ سوم</span>
             <h3 id="accounting-taxpayer-title">مغایرت‌گیری خروجی نرم‌افزار حسابداری و سامانه مؤدیان</h3>
             <p class="required-label">فایل‌های مورد نیاز</p>
             <ul class="required-sources" data-required-sources></ul>
-            <p class="source-status" data-reconciliation-status role="status">به‌زودی — این گزینه هنوز پیاده‌سازی نشده است.</p>
-            <button type="button" class="btn btn-ghost" disabled>به‌زودی</button>
+            <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
           </article>
         </div>
         <p class="demo-notice" role="note">این نسخه نمایشی است. داشبورد نمونه از داده‌های از پیش تعبیه‌شده استفاده می‌کند؛ فایل‌های انتخابی شما فقط از نظر ساختار بررسی می‌شوند و نتایج داشبورد را محاسبه یا تغییر نمی‌دهند.</p>
@@ -230,7 +230,7 @@
         </div>
         <div class="guide-card">
           <h3>وضعیت این مرحله</h3>
-          <p class="section-desc">فایل CSV باید با رمزگذاری UTF-8 یا UTF-16 LE، جداکنندهٔ ویرگول و عنوان ستون‌های مورد نیاز همان منبع باشد؛ ترتیب ستون‌ها مهم نیست. ستون‌های اضافی با هشدار پذیرفته می‌شوند. معتبر بودن ساختار به معنی تأیید مقادیر یا انجام مغایرت‌گیری نیست. فایل‌ها به‌ترتیب بررسی می‌شوند و ورودی حسابداری تا مشخص‌شدن قالب در دسترس نیست.</p>
+          <p class="section-desc">فایل CSV باید با رمزگذاری UTF-8 یا UTF-16 LE، جداکنندهٔ ویرگول و عنوان ستون‌های مورد نیاز همان منبع باشد؛ ترتیب ستون‌ها مهم نیست. ستون‌های اضافی با هشدار پذیرفته می‌شوند. معتبر بودن ساختار به معنی تأیید مقادیر یا انجام مغایرت‌گیری نیست. فایل‌ها به‌ترتیب بررسی می‌شوند.</p>
         </div>
       </section>
     </div>
@@ -249,7 +249,7 @@
     </div>
     <p id="dashboardDisclosure" class="dashboard-notice" role="note">داشبورد نمونه است و از داده‌های از پیش تعبیه‌شده استفاده می‌کند. فایل‌های انتخابی شما فقط از نظر ساختار بررسی شده‌اند؛ مغایرت‌گیری روی آن‌ها انجام نمی‌شود و نتایج این داشبورد را تغییر نمی‌دهند.</p>
     <div class="dashboard-frame-wrap" aria-busy="false">
-      <iframe id="dashboardFrame" class="dashboard-frame" title="داشبورد نمونه" aria-describedby="dashboardDisclosure" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"></iframe>
+      <iframe id="dashboardFrame" class="dashboard-frame" title="داشبورد نمونه" aria-describedby="dashboardDisclosure" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
     </div>
   </section>
 </main>
