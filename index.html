@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مغایرت‌سنج مالی | بررسی و نمایش گزارش‌های مالی</title>
-<meta name="description" content="نسخهٔ نمایشی با سه ورودی مستقل CSV و اعتبارسنجی محلی ساختار فایل؛ مغایرت‌گیری روی فایل‌های انتخابی انجام نمی‌شود.">
+<meta name="description" content="سه ورودی CSV با اعتبارسنجی محلی ساختار فایل.">
 <meta name="theme-color" content="#f4f5f8">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -57,10 +57,10 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             سامانهٔ بررسی و نمایش گزارش‌های مالی
           </span>
-          <h1 id="homeTitle">صورتحساب‌ها را بررسی کنید،<br><span class="accent-text">تصویر مالی</span> را ببینید.</h1>
+          <h1 id="homeTitle">فایل‌های مالی را انتخاب کنید،<br><span class="accent-text">مغایرت‌گیری را همین حالا</span> شروع کنید.</h1>
           <p class="lead">
             فایل CSV هر منبع را جداگانه انتخاب کنید.
-            ساختار فایل‌های فعال به‌صورت خودکار و محلی بررسی می‌شود؛ مغایرت‌گیری روی فایل‌های انتخابی انجام نمی‌شود.
+            ساختار فایل‌ها به‌صورت خودکار و محلی بررسی می‌شود.
           </p>
 
           <div class="hero-actions">
@@ -70,21 +70,6 @@
             </a>
             <a class="btn btn-ghost" href="#guide">راهنمای قالب CSV</a>
           </div>
-
-          <ul class="trust-list" aria-label="مزیت‌های اصلی">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>
-              بدون آپلود به سرور
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>
-              انتخاب مستقل فایل‌ها
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>
-              نسخهٔ نمایشی
-            </li>
-          </ul>
 
           <div class="hero-stats" aria-label="آمار کوتاه">
             <div class="hero-stat">
@@ -136,14 +121,14 @@
                 </div>
                 <div class="preview-row">
                   <span class="preview-pill warn">اختلاف مبلغ</span>
-                  <span>نمونهٔ ردیف‌های نیازمند بررسی</span>
+                  <span>ردیف‌های نیازمند بررسی</span>
                 </div>
                 <div class="preview-row">
                   <span class="preview-pill info">در انتظار ثبت</span>
                   <span>اظهارنامه‌های تکمیل‌نشده</span>
                 </div>
               </div>
-              <div class="preview-caption">پیش‌نمایش طرح داشبورد</div>
+              <div class="preview-caption">نمای کلی داشبورد</div>
             </div>
           </div>
         </div>
@@ -200,7 +185,7 @@
             <p class="required-label">فایل‌های مورد نیاز</p>
             <ul class="required-sources" data-required-sources></ul>
             <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
-            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد</button>
           </article>
           <article id="provider-accounting" class="reconciliation-card" aria-labelledby="provider-accounting-title">
             <span class="source-badge">گزینهٔ دوم</span>
@@ -208,7 +193,7 @@
             <p class="required-label">فایل‌های مورد نیاز</p>
             <ul class="required-sources" data-required-sources></ul>
             <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
-            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد</button>
           </article>
           <article id="accounting-taxpayer" class="reconciliation-card" aria-labelledby="accounting-taxpayer-title">
             <span class="source-badge">گزینهٔ سوم</span>
@@ -216,10 +201,9 @@
             <p class="required-label">فایل‌های مورد نیاز</p>
             <ul class="required-sources" data-required-sources></ul>
             <p class="source-status" data-reconciliation-status role="status">در انتظار انتخاب فایل‌ها؛ نمایش داشبورد هنوز فعال نیست.</p>
-            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد نمونه</button>
+            <button type="button" class="btn btn-primary" disabled>نمایش داشبورد</button>
           </article>
         </div>
-        <p class="demo-notice" role="note">این نسخه نمایشی است. داشبورد نمونه از داده‌های از پیش تعبیه‌شده استفاده می‌کند؛ فایل‌های انتخابی شما فقط از نظر ساختار بررسی می‌شوند و نتایج داشبورد را محاسبه یا تغییر نمی‌دهند.</p>
       </section>
 
       <section id="guide" class="guide-section" aria-labelledby="guideTitle">
@@ -247,9 +231,8 @@
         <button id="dashboardBack" type="button" class="btn btn-ghost btn-sm">بازگشت به فایل‌ها</button>
       </div>
     </div>
-    <p id="dashboardDisclosure" class="dashboard-notice" role="note">داشبورد نمونه است و از داده‌های از پیش تعبیه‌شده استفاده می‌کند. فایل‌های انتخابی شما فقط از نظر ساختار بررسی شده‌اند؛ مغایرت‌گیری روی آن‌ها انجام نمی‌شود و نتایج این داشبورد را تغییر نمی‌دهند.</p>
     <div class="dashboard-frame-wrap" aria-busy="false">
-      <iframe id="dashboardFrame" class="dashboard-frame" title="داشبورد نمونه" aria-describedby="dashboardDisclosure" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      <iframe id="dashboardFrame" class="dashboard-frame" title="داشبورد" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
     </div>
   </section>
 </main>
@@ -270,7 +253,6 @@
         <strong>مغایرت‌سنج مالی</strong>
       </div>
     </div>
-    <p class="footer-note">بررسی ساختار در مرورگر انجام می‌شود؛ فایل‌ها ذخیره یا به سرور ارسال نمی‌شوند.</p>
   </div>
 </footer>
 

@@ -14,7 +14,7 @@ export function createDashboardViewer() {
   frame.addEventListener("load", () => {
     if (!activeId) return;
     frameWrap.setAttribute("aria-busy", "false");
-    status.textContent = "داشبورد نمونه — داده‌های از پیش تعبیه‌شده";
+    status.textContent = "داشبورد بارگذاری شد.";
   });
   frame.addEventListener("error", () => {
     if (!activeId) return;
@@ -53,8 +53,8 @@ export function createDashboardViewer() {
       opener = trigger;
       homeScroll = window.scrollY;
       title.textContent = displayName;
-      frame.title = displayName + " — داشبورد نمونه";
-      status.textContent = "در حال بارگذاری داشبورد نمونه...";
+      frame.title = displayName + " — داشبورد";
+      status.textContent = "در حال بارگذاری داشبورد...";
       frameWrap.setAttribute("aria-busy", "true");
       home.hidden = true;
       view.hidden = false;

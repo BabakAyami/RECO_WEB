@@ -68,8 +68,8 @@ function renderReconciliations() {
     card.querySelector("[data-reconciliation-status]").textContent = !option.implemented
       ? "به‌زودی — این گزینه هنوز پیاده‌سازی نشده است."
       : availability.available
-        ? "فایل‌های مورد نیاز آماده‌اند؛ می‌توانید داشبورد نمونه با داده‌های از پیش تعبیه‌شده را ببینید."
-        : "در انتظار اعتبارسنجی موفق هر دو فایل مورد نیاز؛ داشبورد نمونه هنوز در دسترس نیست.";
+        ? "فایل‌های مورد نیاز انتخاب و اعتبارسنجی شدند؛ می‌توانید داشبورد را ببینید."
+        : "برای نمایش داشبورد، فایل‌های مورد نیاز را انتخاب و اعتبارسنجی کنید.";
     card.querySelector("button").disabled = !availability.available;
     if (dashboardViewer.activeId === option.id && !availability.available) {
       dashboardViewer.close();

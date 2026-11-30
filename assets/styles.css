@@ -367,6 +367,16 @@ ul {
   box-shadow: 0 2px 4px rgba(28, 92, 171, 0.28), 0 12px 24px rgba(42, 120, 214, 0.24);
 }
 
+.reconciliation-card .btn-primary:disabled,
+.reconciliation-card .btn-primary:disabled:hover {
+  background: #b8bec8;
+  border-color: #aab1bd;
+  color: #f7f8fa;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
 .btn-teal {
   background: linear-gradient(180deg, #169d6d 0%, #0f7a54 100%);
   border-color: #0d6c4a;
