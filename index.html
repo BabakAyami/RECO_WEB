@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مغایرت‌سنج مالی | بررسی و نمایش گزارش‌های مالی</title>
-<meta name="description" content="سه ورودی CSV با اعتبارسنجی محلی ساختار فایل.">
+<title>مغایرت‌سنج مالی | مغایرت‌سنجی صورت‌حساب‌های مالی</title>
+<meta name="description" content="سامانهٔ مغایرت‌سنجی صورت‌حساب‌های مالی با پردازش محلی.">
 <meta name="theme-color" content="#f4f5f8">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'self'; worker-src 'self'; child-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -32,17 +32,10 @@
       </span>
     </a>
 
-    <span class="local-badge" title="فایل انتخابی به سرور ارسال نمی‌شود">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
-        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-      </svg>
-      بدون ارسال فایل
-    </span>
-
     <nav class="header-nav" aria-label="ناوبری اصلی">
       <a href="#upload">آپلود فایل</a>
       <a href="#guide">قالب CSV</a>
+      <a href="#about">دربارهٔ ما</a>
     </nav>
   </div>
 </header>
@@ -55,12 +48,11 @@
         <div class="hero-copy">
           <span class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            سامانهٔ بررسی و نمایش گزارش‌های مالی
+            سامانهٔ مغایرت‌سنجی صورت‌حساب‌های مالی
           </span>
-          <h1 id="homeTitle">فایل‌های مالی را انتخاب کنید،<br><span class="accent-text">مغایرت‌گیری را همین حالا</span> شروع کنید.</h1>
+          <h1 id="homeTitle">صورتحساب‌ها را آپلود کنید،<br><span class="accent-text">مغایرت مالی را ببینید.</span></h1>
           <p class="lead">
-            فایل CSV هر منبع را جداگانه انتخاب کنید.
-            ساختار فایل‌ها به‌صورت خودکار و محلی بررسی می‌شود.
+            فایل CSV هر منبع را جداگانه انتخاب کنید. ساختار فایل‌های فعال به‌صورت خودکار و محلی بررسی می‌شود.
           </p>
 
           <div class="hero-actions">
@@ -139,7 +131,7 @@
         <div class="section-head">
           <span class="section-kicker">فایل‌های ورودی</span>
           <h2 id="uploadTitle" class="section-title">سه منبع، سه ورودی مستقل</h2>
-          <p class="section-desc">با انتخاب فایل CSV، بررسی ساختار آن بلافاصله آغاز می‌شود. نتیجه، خطاها و هشدارها زیر همان ورودی نمایش داده می‌شوند؛ هیچ فایلی به سرور ارسال نمی‌شود.</p>
+          <p class="section-desc">با انتخاب فایل CSV، بررسی ساختار آن بلافاصله آغاز می‌شود. نتیجه، خطاها و هشدارها زیر همان ورودی نمایش داده می‌شوند.</p>
         </div>
         <div id="sourceInputs" class="source-grid"></div>
         <template id="sourceTemplate">
@@ -176,7 +168,7 @@
         <div class="section-head">
           <span class="section-kicker">گزینه‌های مغایرت‌گیری</span>
           <h2 id="reconciliationTitle" class="section-title">دو منبع برای هر مقایسه</h2>
-          <p class="section-desc">هر گزینه فقط به دو ورودی مشخص‌شده نیاز دارد. انتخاب فایل به معنی تأیید ساختار یا انجام مغایرت‌گیری نیست.</p>
+          <p class="section-desc">هر گزینه فقط به دو ورودی مشخص‌شده نیاز دارد.</p>
         </div>
         <div class="reconciliation-grid">
           <article id="provider-taxpayer" class="reconciliation-card reconciliation-primary" aria-labelledby="provider-taxpayer-title">
@@ -212,9 +204,29 @@
           <h2 id="guideTitle" class="section-title">انتخاب فایل CSV</h2>
           <p class="section-desc">برای هر منبع، یک فایل جداگانه انتخاب کنید. با «تغییر فایل CSV» می‌توانید آن را جایگزین کنید یا با «حذف فایل» انتخاب همان منبع را پاک کنید.</p>
         </div>
-        <div class="guide-card">
-          <h3>وضعیت این مرحله</h3>
-          <p class="section-desc">فایل CSV باید با رمزگذاری UTF-8 یا UTF-16 LE، جداکنندهٔ ویرگول و عنوان ستون‌های مورد نیاز همان منبع باشد؛ ترتیب ستون‌ها مهم نیست. ستون‌های اضافی با هشدار پذیرفته می‌شوند. معتبر بودن ساختار به معنی تأیید مقادیر یا انجام مغایرت‌گیری نیست. فایل‌ها به‌ترتیب بررسی می‌شوند.</p>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="aboutTitle">
+        <div class="section-head">
+          <span class="section-kicker">دربارهٔ ما</span>
+          <h2 id="aboutTitle" class="section-title">مغایرت‌سنج مالی</h2>
+        </div>
+        <div class="about-card">
+          <p>مغایرت‌سنج مالی یک ابزار محلی و خصوصی برای بررسی و مغایرت‌سنجی گزارش‌های مالی است. ما به کسب‌وکارها کمک می‌کنیم خروجی‌های دریافتی از سامانهٔ مؤدیان، نرم‌افزارهای حسابداری و سازمان‌های معتمد مالیاتی را به‌سرعت مقایسه و تطبیق دهند.</p>
+          <h3>ماموریت ما</h3>
+          <p>ارائهٔ راهکاری برای رفع مغایرت‌های مالی بین سامانه‌های مختلف، بدون نگرانی از امنیت داده‌ها. تمام پردازش‌ها مستقیماً در سرور شما انجام می‌شود و هیچ داده‌ای به هیچ سروری ارسال نمی‌شود.</p>
+          <h3>ویژگی‌های کلیدی</h3>
+          <ul>
+            <li><strong>پردازش کاملاً محلی:</strong> فایل‌های شما هرگز از سرور محلی شما خارج نمی‌شوند.</li>
+            <li><strong>مغایرت‌سنجی سه‌جانبه:</strong> مقایسهٔ خروجی سامانهٔ مؤدیان، دفاتر و سازمان معتمد مالیاتی.</li>
+            <li><strong>اعتبارسنجی خودکار ستون‌ها:</strong> شناسایی خودکار ستون‌های ضروری و هشدار در صورت فقدان آن‌ها.</li>
+          </ul>
+          <h3>اصول ما</h3>
+          <p>ما معتقدیم داده‌های مالی از مهم‌ترین دارایی‌های هر کسب‌وکار هستند. بنابراین طراحی ما بر سه اصل استوار است: حریم خصوصی مطلق، شفافیت در پردازش و سادگی در استفاده.</p>
+          <div class="about-contacts" aria-label="اطلاعات تماس">
+            <p><strong>مبین ناجی</strong><a href="mailto:pnajimobin@gmail.com">pnajimobin@gmail.com</a></p>
+            <p><strong>بابک ایامی</strong><a href="mailto:babak.ayami@gmail.com">babak.ayami@gmail.com</a></p>
+          </div>
         </div>
       </section>
     </div>
